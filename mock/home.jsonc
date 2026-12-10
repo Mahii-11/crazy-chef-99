@@ -1,0 +1,102 @@
+{
+  // 1. Hero - top banner with main heading
+  "hero": {
+    "eyebrow": "Nusr-Et Steakhouse",
+    "title": "The World’s Most Iconic Steak Experience",
+    "backgroundImage": { "url": "/images/hero.avif", "alt": "" },
+    "buttons": [
+      { "label": "Reserve Your Place", "link": "/reservation" },
+      { "label": "Our Restaurants", "link": "/restaurants" }
+    ]
+  },
+
+  // 2. Experience - chef photo and video
+  "experience": {
+    "eyebrow": "The Nusr-Et Experience",
+    "title": "A spectacular meat feast for all your senses",
+    "description": "A distinguished menu, rich aromas and a lively room. Dinner here is part cooking, part show, and made to be remembered.",
+    "image": { "url": "/images/nusret.avif", "alt": "Chef Nusret" },
+    "video": { "url": "/video/home-video.mp4", "alt": "Inside a Nusr-Et kitchen" }
+  },
+
+  // 3. Neon Banner - No Salt No Life
+  "neonBanner": {
+    "image": { "url": "/images/neon-1.avif", "alt": "No Salt No Life" }
+  },
+
+  // 4. Signature Intro - two photos with Signature Dishes text
+  "signatureIntro": {
+    "title": "Signature Dishes",
+    "description": "Meat turned into culinary art. From beef carpaccio and steak tartare to Tomahawk, Toscano and shashlik from the charcoal grill at the heart of the kitchen.",
+    "largeImage": { "url": "/images/signature-dishes-1.avif", "alt": "Signature steak" },
+    "smallImage": { "url": "/images/nusr-et-special.avif", "alt": "Nusr-Et Special" }
+  },
+
+  // 5. Signature Dishes - dish slider
+  "signatureDishes": {
+    "title": "Our worldwide acclaimed signature dishes",
+    "items": [
+      {
+        "id": 1,
+        "name": "Nusr-Et Sushi",
+        "description": "New York strip over sushi rice with avocado cream, crispy potato and parmesan.",
+        "image": { "url": "/images/sushi.avif", "alt": "Nusr-Et Sushi" }
+      },
+      {
+        "id": 2,
+        "name": "Steak Tartare",
+        "description": "Hand-cut beef finished at your table with capers, chilli and cognac.",
+        "image": { "url": "/images/steak-tartare.avif", "alt": "Steak Tartare" }
+      },
+      {
+        "id": 3,
+        "name": "Lokum",
+        "description": "Tender, thinly sliced tenderloin, grilled and served warm.",
+        "image": { "url": "/images/lokum.avif", "alt": "Lokum" }
+      },
+      {
+        "id": 4,
+        "name": "Nusr-Et Special",
+        "description": "Thin slices of steak finished in sizzling butter, tableside.",
+        "image": { "url": null, "alt": "Nusr-Et Special" }
+      },
+      {
+        "id": 5,
+        "name": "Tomahawk",
+        "description": "A bone-in ribeye from the charcoal grill, made for sharing.",
+        "image": { "url": null, "alt": "Tomahawk" }
+      },
+      {
+        "id": 6,
+        "name": "Golden Baklava",
+        "description": "Baklava from Gaziantep, served with Maraş ice cream.",
+        "image": { "url": null, "alt": "Golden Baklava" }
+      }
+    ]
+  },
+
+  // 6. Events - interior photo and event planning
+  "events": {
+    "eyebrow": "Events",
+    "title": "Atmosphere that turns every moment into a special experience",
+    "description": "Private celebrations and corporate gatherings, with distinctive food, attentive service and a room people remember.",
+    "button": { "label": "Plan Your Event", "link": "/restaurants" },
+    "bannerImage": { "url": "/images/nusret-miami.avif", "alt": "Restaurant interior" },
+    "circleImage": { "url": "/images/events-circle.avif", "alt": "Event dinner" },
+    "circleText": "PLAN YOUR EVENT ◆ ETKİNLİK PLANLAYIN ◆ PLAN YOUR EVENT ◆"
+  },
+
+  // 7. Moments - Instagram gallery
+  "moments": {
+    "marqueeText": "We are Nusr-Et",
+    "eyebrow": "We are Nusr-Et",
+    "title": "Don’t miss Nusr-Et moments",
+    "instagram": { "handle": "@WEARENUSRET", "url": "https://www.instagram.com/wearenusret" },
+    "items": [
+      { "id": 1, "image": { "url": "/images/moment-1.avif", "alt": "Moment 1" } },
+      { "id": 2, "image": { "url": "/images/moment-2.avif", "alt": "Moment 2" } },
+      { "id": 3, "image": { "url": "/images/moment-3.avif", "alt": "Moment 3" } },
+      { "id": 4, "image": { "url": "/images/moment-4.avif", "alt": "Moment 4" } }
+    ]
+  }
+}

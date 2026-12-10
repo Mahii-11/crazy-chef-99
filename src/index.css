@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "DM Serif Display", Georgia, serif;
+
+  --color-ink: #14100e;
+  --color-coal: #1e1815;
+  --color-cream: #f8f3ea;
+  --color-ember: #a52e27;
+  --color-gold: #c8a25a;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-cream);
+  font-family: var(--font-sans);
+}
+
+@theme {
+  /* speed bodlate 30s komao (druto) ba barao (dhire) */
+  --animate-marquee: marquee 30s linear infinite;
+  /* gol lekhar speed: ek pak 20s */
+  --animate-spin-slow: spin 20s linear infinite;
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+/* Menu panel er open/close animation */
+@theme {
+  --animate-menu-down: menu-down 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-menu-up: menu-up 0.4s cubic-bezier(0.64, 0, 0.78, 0) both;
+  --animate-menu-item: menu-item 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 0.4s ease both;
+  --animate-fade-out: fade-in 0.4s ease reverse both;
+
+  @keyframes menu-down {
+    from {
+      transform: translateY(-100%);
+    }
+  }
+
+  @keyframes menu-up {
+    to {
+      transform: translateY(-100%);
+    }
+  }
+
+  @keyframes menu-item {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+/* Menu khola thakle pichoner page scroll hoy na */
+html {
+  scrollbar-gutter: stable;
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
