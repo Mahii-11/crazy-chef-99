@@ -1,9 +1,9 @@
 import { Link } from 'react-router'
 
-function Logo({ className = 'text-3xl' }) {
+function Logo({ className = 'h-28' }) {
   return (
-    <Link to="/" className={`font-display italic ${className}`}>
-      Nusr<span className="text-ember">·Et</span>
+    <Link to="/" className="block shrink-0">
+      <img src="/images/logo.png" alt="Crazy_chef_tuhin" width="600" height="400" className={`w-auto ${className}`} />
     </Link>
   )
 }

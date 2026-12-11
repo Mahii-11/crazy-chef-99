@@ -3,7 +3,7 @@
   "hero": {
     "eyebrow": "Nusr-Et Steakhouse",
     "title": "The World’s Most Iconic Steak Experience",
-    "backgroundImage": { "url": "/images/hero.avif", "alt": "" },
+    "backgroundImage": { "url": "/images/hero.jpg", "alt": "" },
     "buttons": [
       { "label": "Reserve Your Place", "link": "/reservation" },
       { "label": "Our Restaurants", "link": "/restaurants" }

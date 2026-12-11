@@ -14,7 +14,7 @@ const router = createBrowserRouter([
     element: <AppLayout />,
     children: [
       { index: true, element: <Home /> },
-      { path: 'meet-nusret-gokce', element: <MeetNusret /> },
+      { path: 'about', element: <MeetNusret /> },
       { path: 'restaurants', element: <Restaurants /> },
       { path: 'contact', element: <Contact /> },
       { path: 'social-responsibility', element: <SocialResponsibility /> },

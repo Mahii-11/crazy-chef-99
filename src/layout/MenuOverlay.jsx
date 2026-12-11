@@ -1,12 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { NavLink } from 'react-router'
-import { corporateLinks, images, menuLinks } from '../data/site.js'
-import HeaderBar from './HeaderBar.jsx'
+import Logo from '../components/ui/Logo.jsx'
+import { menuLinks } from '../data/site.js'
 
-const social = corporateLinks.find((link) => link.to === '/social-responsibility')
-// Bam column e 5 ta, dan column e 4 ta.
-const links = [...menuLinks.slice(0, 4), social, ...menuLinks.slice(4)]
-
+// Phone er jonno bam pash theke drawer.
 // <dialog> nijei Esc, focus ar background lock samlay.
 function MenuOverlay({ onClose }) {
   const dialog = useRef(null)
@@ -20,38 +17,57 @@ function MenuOverlay({ onClose }) {
     return () => node.close()
   }, [])
 
+  // phone ghuriye screen boro hole drawer ar dorkar nai
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 48rem)')
+    const onChange = () => desktop.matches && onClose()
+    desktop.addEventListener('change', onChange)
+    return () => desktop.removeEventListener('change', onChange)
+  }, [onClose])
+
   return (
     <dialog
       ref={dialog}
+      aria-label="Menu"
       onCancel={(e) => {
         e.preventDefault()
         close()
       }}
       // browser nije bondho kore dile (Esc duibar) state o milay
       onClose={() => !dialog.current.open && onClose()}
-      onAnimationEnd={(e) => e.animationName === 'menu-up' && onClose()}
-      // panel er baire (kalo jaygay) click korle bondho hoy
+      onAnimationEnd={(e) => e.animationName === 'drawer-out' && onClose()}
+      // drawer er baire (kalo jaygay) click korle bondho hoy
       onClick={(e) => e.target === dialog.current && close()}
-      className={`m-0 max-h-dvh w-full max-w-none overflow-y-auto bg-[#1b1b1b] text-cream backdrop:bg-black/80 motion-reduce:[animation-duration:1ms] ${
-        closing ? 'animate-menu-up backdrop:animate-fade-out' : 'animate-menu-down backdrop:animate-fade-in'
+      className={`m-0 h-dvh max-h-dvh w-72 max-w-[80vw] overflow-y-auto bg-[#1b1b1b] text-cream backdrop:bg-black/80 motion-reduce:[animation-duration:1ms] ${
+        closing ? 'animate-drawer-out backdrop:animate-fade-out' : 'animate-drawer-in backdrop:animate-fade-in'
       }`}
     >
-      <HeaderBar open onToggle={close} onNavigate={close} />
+      {/* vitorer div puro jayga jure, tai drawer er vitore click korle bondho hoy na */}
+      <div className="flex min-h-full flex-col gap-10 p-5">
+        <div className="flex items-center justify-between">
+          <div onClick={close}>
+            <Logo className="h-16" />
+          </div>
+          <button type="button" onClick={close} aria-label="Close menu" className="cursor-pointer rounded-full border border-cream/40 p-3 hover:border-gold">
+            <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 fill-none stroke-current stroke-2 text-gold">
+              <path d="M5 5l14 14M19 5L5 19" strokeLinecap="round" />
+            </svg>
+          </button>
+        </div>
 
-      <div className="mx-auto grid max-w-7xl items-start gap-10 px-5 pt-6 pb-14 lg:grid-cols-[1fr_24rem]">
-        <ul className="grid content-start gap-x-8 gap-y-4 md:grid-flow-col md:grid-cols-2 md:grid-rows-5">
-          {links.map(({ label, to }, i) => (
+        <ul className="space-y-5">
+          {menuLinks.map(({ label, to }, i) => (
             <li
               key={to}
               className="animate-menu-item motion-reduce:animate-none"
-              style={{ animationDelay: `${0.2 + i * 0.05}s` }}
+              style={{ animationDelay: `${0.15 + i * 0.05}s` }}
             >
               <NavLink
                 to={to}
                 end
                 onClick={close}
                 className={({ isActive }) =>
-                  `inline-block text-sm font-semibold tracking-wide uppercase transition hover:translate-x-1 hover:text-gold md:text-base ${isActive ? 'text-gold' : ''}`
+                  `inline-block text-base font-semibold tracking-wide uppercase transition hover:translate-x-1 hover:text-gold ${isActive ? 'text-gold' : ''}`
                 }
               >
                 {label}
@@ -59,12 +75,6 @@ function MenuOverlay({ onClose }) {
             </li>
           ))}
         </ul>
-
-        <img
-          src={images.hero}
-          alt=""
-          className="hidden aspect-[3/2] w-full animate-menu-item object-cover grayscale [animation-delay:0.35s] motion-reduce:animate-none lg:block"
-        />
       </div>
     </dialog>
   )

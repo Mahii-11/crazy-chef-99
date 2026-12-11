@@ -23,7 +23,7 @@ function Navbar() {
         }`}
       >
         <nav>
-          <HeaderBar open={false} onToggle={() => setOpen(true)} />
+          <HeaderBar open={open} onOpen={() => setOpen(true)} />
         </nav>
       </header>
       {open && <MenuOverlay onClose={() => setOpen(false)} />}

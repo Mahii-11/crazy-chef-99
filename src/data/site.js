@@ -2,7 +2,7 @@
 // jemon: hero: '/images/hero.jpg'. Path khali thakle placeholder dekhabe.
 
 export const images = {
-  hero: '/images/hero.avif',
+  hero: '/images/hero.jpg',
   chef: '/images/nusret.avif',
   experienceVideo: '/video/home-video.mp4',
   neon: '/images/neon-1.avif',
@@ -43,13 +43,10 @@ export const moments = [1, 2, 3, 4].map((n) => `/images/moment-${n}.avif`)
 
 export const menuLinks = [
   { label: 'Home', to: '/' },
-  { label: 'Meet Nusret Gökçe', to: '/meet-nusret-gokce' },
-  { label: 'Restaurants', to: '/restaurants' },
+  { label: 'About', to: '/about' },
   { label: 'Contact', to: '/contact' },
   { label: 'Gallery', to: '/gallery' },
-  { label: 'Investors', to: '/investors' },
   { label: 'Press', to: '/press' },
-  { label: 'Careers', to: '/careers' },
 ]
 
 export const corporateLinks = [
